@@ -1,0 +1,54 @@
+/* header */
+header.top{position:sticky;top:0;z-index:5;color:var(--ink);
+  background:linear-gradient(180deg,var(--sage-soft) 0,var(--sage-light) 45%,var(--sage) 100%);
+  border-bottom:1px solid rgba(43,30,58,.14)}
+.top-inner{max-width:880px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:center;gap:8px 20px;flex-wrap:wrap;text-align:center}
+.brand{text-decoration:none;font-weight:800;font-size:20px;color:var(--ink);line-height:1.2}
+.top nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center;justify-content:center}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;color:var(--ink);
+  text-decoration:none;padding:8px 12px;border-radius:999px;
+  transition:background-color .16s ease,color .16s ease,transform .16s ease}
+.top nav a:hover{background:rgba(255,255,255,.35);color:var(--ink)}
+.top nav a.cta{background:var(--white);color:var(--ink);padding:8px 18px;font-weight:800}
+.top nav a.cta:hover{background:var(--mint);color:var(--ink);transform:translateY(-1px)}
+.top nav a:active{transform:translateY(0)}
+
+/* layout */
+.wrap{max-width:880px;margin:auto;padding:40px 24px 72px;text-align:center}
+/* logo + dm */
+.dm{scroll-margin-top:88px;margin-top:56px;color:var(--ink);border-radius:16px;
+  background:linear-gradient(135deg,var(--sage-soft) 0,var(--sage-light) 45%,var(--sage) 100%);
+  padding:8px 36px;display:flex;align-items:center;justify-content:center;gap:36px;text-align:center}
+/* frame GIF punya padding transparan atas/bawah, dipangkas lewat margin, file-nya utuh */
+.dm img{width:150px;height:auto;display:block;margin:-38px 0 -87px;flex:none}
+.dm h2{font-size:26px;font-weight:800;margin:0;line-height:1.25}
+.dm .handle{font-weight:800;color:var(--ink)}
+.dm-desc{margin:10px auto 0;max-width:34ch;line-height:1.6;color:#33473A;text-align:justify;text-justify:inter-word;hyphens:auto}
+/* bagian */
+.block{margin-top:56px;scroll-margin-top:88px}
+#cerita{margin-top:0}
+.dm a.btn-dm{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;background:var(--white);
+  color:var(--ink);font-weight:800;padding:12px 24px;border-radius:999px;text-decoration:none;
+  transition:background-color .16s ease,transform .16s ease}
+.dm a.btn-dm:hover{background:var(--mint);transform:translateY(-1px)}
+
+/* footer */
+footer{border-top:1px solid rgba(43,30,58,.14);color:var(--ink);
+  background:linear-gradient(180deg,var(--sage) 0,var(--sage-light) 55%,var(--sage-soft) 100%);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.foot-inner{max-width:880px;margin:auto;padding:40px 24px 44px;text-align:center}
+.believe{font-size:24px;font-weight:800;color:var(--ink);margin:0}
+.foot-redaksi{font-size:14px;font-weight:600;color:#33473A;margin:8px 0 0}
+.foot-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.foot-links a,.foot-links button{display:inline-flex;align-items:center;min-height:44px;
+  font-weight:600;font-size:15px;color:var(--ink);background:none;border:0;
+  padding:8px 12px;text-decoration:none;border-radius:999px;
+  transition:background-color .16s ease}
+.foot-links a:hover,.foot-links button:hover{background:rgba(255,255,255,.35)}
+.foot-essentials{margin-top:28px;padding-top:24px;border-top:1px solid rgba(43,30,58,.16)}
+.foot-essentials nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+.foot-essentials a{display:inline-flex;align-items:center;display:inline-flex;align-items:center;min-height:44px;
+  font-weight:600;font-size:14.5px;color:var(--ink);background:none;border:0;
+  padding:8px 10px;border-radius:999px;transition:background-color .16s ease}
+.foot-essentials a:hover{background:rgba(255,255,255,.35)}
+.foot-note{font-size:13.5px;font-weight:600;color:#33473A;margin:14px 0 0}

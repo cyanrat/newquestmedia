@@ -1,0 +1,31 @@
+# Konfigurasi Jekyll untuk NewQuest Media (deploy di Vercel).
+title: NewQuest Media
+description: "Cerita dari developer game lokal. We believe in you, local developer!"
+lang: id
+
+# Deploy di root domain Vercel, jadi baseurl kosong.
+# Kalau nanti pakai domain sendiri, ganti url saja.
+url: "https://newquestmedia.vercel.app"
+baseurl: ""
+
+instagram_dm: "https://ig.me/m/newquestmedia"
+
+# Artikel cukup ditaruh di folder artikel/ dengan layout: artikel.
+# Beranda mengambilnya otomatis, urut dari yang paling baru.
+defaults:
+  - scope:
+      path: "artikel"
+    values:
+      layout: "artikel"
+      type: "artikel"
+  - scope:
+      path: "halaman"
+    values:
+      layout: "halaman"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - vercel.json

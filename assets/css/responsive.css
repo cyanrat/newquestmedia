@@ -1,0 +1,68 @@
+/* mobile: header ringkas satu baris, kartu hampir selebar layar,
+   tombol selebar jempol, footer dan halaman info dirapikan jadi grid */
+@media(max-width:640px){
+  html{scroll-padding-top:76px}
+  body{font-size:16px;overflow-x:clip}
+  header.top{position:sticky;top:0}
+  .top-inner{flex-wrap:nowrap;justify-content:space-between;gap:8px;padding:8px 14px}
+  .brand{font-size:17px;white-space:nowrap}
+  .top nav{flex-wrap:nowrap;gap:2px}
+  .top nav a{font-size:14px;padding:8px}
+  .top nav a.cta{font-size:13.5px;padding:8px 14px;white-space:nowrap}
+  .cta-full{display:none}
+  .cta-short{display:inline}
+  .wrap{padding:20px 12px 48px}
+  .card{border-radius:14px;scroll-margin-top:76px}
+  .card-body{padding:20px 18px 24px}
+  .card h1,.card h2{font-size:30px;line-height:1.18}
+  /* dek pendek rata tengah di layar sempit, justify bikin celah kata lebar */
+  .dek{font-size:16px;text-align:center;text-justify:auto}
+  .read{width:min(100%,320px);min-height:52px;margin-top:20px}
+  .block{margin-top:32px;scroll-margin-top:76px}
+  .dm{flex-direction:column;text-align:center;gap:0;margin-top:32px;
+    padding:24px 20px 28px;border-radius:14px;scroll-margin-top:76px}
+  .dm img{width:96px;margin:-24px auto -56px}
+  .dm h2{font-size:23px}
+  .dm-desc{text-align:center;text-justify:auto}
+  .dm a.btn-dm{width:min(100%,320px);min-height:52px;justify-content:center}
+  #artikel,.artikel{padding:24px 18px 28px;border-radius:14px;scroll-margin-top:76px}
+  #artikel h1,.artikel h1{font-size:28px;margin-bottom:24px;padding-bottom:20px}
+  #artikel h2,.artikel h2{font-size:21px;margin:36px auto 10px}
+  #artikel p,.artikel p{font-size:16.5px;line-height:1.75}
+  #artikel blockquote,.artikel blockquote{font-size:18px;margin:26px auto}
+  #artikel .outro,.artikel .outro{margin-top:34px;padding:20px 16px}
+  .back-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:min(100%,320px);min-height:52px}
+  .foot-inner{padding:32px 16px 36px}
+  .believe{font-size:21px}
+  .foot-links{gap:2px;margin-top:16px}
+  .foot-links a,.foot-links button{font-size:14.5px;padding:8px 10px}
+  .foot-essentials{margin-top:24px;padding-top:20px}
+  .foot-essentials nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .foot-essentials a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+    background:rgba(255,255,255,.22);border-radius:12px;padding:8px 6px;font-size:14px}
+  .foot-essentials a:last-child{grid-column:1/-1}
+  .page-shell{border-radius:14px}
+  .pages-shell{padding:0 18px 32px}
+  .pages-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .pages-nav a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;font-size:13.5px;padding:6px 8px;border-radius:12px}
+  .page-panel h1{font-size:26px;margin-top:24px}
+  .page-panel h2{font-size:19px;margin:30px auto 10px}
+  .page-panel p,.page-panel li{font-size:16px}
+  .page-panel ul{padding-left:20px}
+  .page-draft{padding:16px}
+}
+@media(max-width:374px){
+  /* layar sangat sempit: tautan Cerita disembunyikan, isinya tepat di bawah header */
+  .top nav a:not(.cta){display:none}
+  .brand{font-size:16px}
+  .card h1,.card h2{font-size:27px}
+  #artikel h1,.artikel h1{font-size:25px}
+  .dm h2{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .dm img{margin:0 auto}
+  .card,.artikel,.page-shell{animation:none}
+  *,*::before,*::after{transition:none!important}
+  .top nav a.cta:hover,.read:hover,.dm a.btn-dm:hover{transform:none}
+}

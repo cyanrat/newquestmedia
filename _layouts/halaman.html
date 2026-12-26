@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<div class="page-shell">
+  <div class="pages-shell">
+    <div class="pages-bar">
+      <span>NewQuest Media</span>
+      <a class="pages-close" href="{{ '/' | relative_url }}">Balik ke beranda</a>
+    </div>
+
+    <nav class="pages-nav" aria-label="Pilih halaman info">
+      <a href="{{ '/halaman/tentang/' | relative_url }}"{% if page.url == '/halaman/tentang/' %} aria-current="page"{% endif %}>Tentang</a>
+      <a href="{{ '/halaman/redaksi/' | relative_url }}"{% if page.url == '/halaman/redaksi/' %} aria-current="page"{% endif %}>Redaksi</a>
+      <a href="{{ '/halaman/pedoman-media-siber/' | relative_url }}"{% if page.url == '/halaman/pedoman-media-siber/' %} aria-current="page"{% endif %}>Pedoman Media Siber</a>
+      <a href="{{ '/halaman/syarat-ketentuan/' | relative_url }}"{% if page.url == '/halaman/syarat-ketentuan/' %} aria-current="page"{% endif %}>Syarat &amp; Ketentuan</a>
+      <a href="{{ '/halaman/kebijakan-privasi/' | relative_url }}"{% if page.url == '/halaman/kebijakan-privasi/' %} aria-current="page"{% endif %}>Kebijakan Privasi</a>
+      <a href="{{ '/halaman/hak-cipta/' | relative_url }}"{% if page.url == '/halaman/hak-cipta/' %} aria-current="page"{% endif %}>Hak Cipta</a>
+      <a href="{{ '/halaman/koreksi-ralat-hak-jawab/' | relative_url }}"{% if page.url == '/halaman/koreksi-ralat-hak-jawab/' %} aria-current="page"{% endif %}>Koreksi/Ralat &amp; Hak Jawab</a>
+      <a href="{{ '/halaman/iklan-kerja-sama/' | relative_url }}"{% if page.url == '/halaman/iklan-kerja-sama/' %} aria-current="page"{% endif %}>Iklan/Kerja Sama</a>
+      <a href="{{ '/halaman/kontak/' | relative_url }}"{% if page.url == '/halaman/kontak/' %} aria-current="page"{% endif %}>Kontak</a>
+    </nav>
+
+    <section class="page-panel">
+      <h1>{{ page.title }}</h1>
+
+      {{ content }}
+
+      <div class="page-draft">
+        <p>Halaman info ini masih draft untuk ditinjau Redaksi NewQuest dan akan diperbarui mengikuti perkembangan medianya. Kalau ada yang kurang jelas, tanyakan saja lewat DM <a href="{{ site.instagram_dm }}" target="_blank" rel="noopener">@newquestmedia</a>.</p>
+      </div>
+    </section>
+  </div>
+</div>

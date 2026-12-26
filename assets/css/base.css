@@ -1,0 +1,41 @@
+:root{
+  /* palette dari cover blog / desain Instagram: sage terang #7D947C, ungu gelap, violet */
+  --purple:#7A50A6;
+  --deep:#2B1E3A;
+  --ink:#2B1E3A;
+  --muted:#665A7A;
+  --bg:#F1EAF8;
+  --line:#E0D2F0;
+  --sage:#7D947C;
+  --sage-light:#A9C0AA;
+  --sage-soft:#C4D6C2;
+  --sage-ink:#2E4034;
+  --mint:#CDE3D4;
+  --on-dark:#E6DCF5;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  /* badan halaman ungu saja, gradasi hijaunya di header dan footer */
+  background:linear-gradient(180deg,var(--deep) 0,#3A2A4D 430px,#4A3266 72%,var(--purple) 100%);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  text-align:center;
+}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+header.top :focus-visible,.dm :focus-visible,footer :focus-visible{outline-color:var(--ink)}
+::selection{background:var(--mint)}
+button{font:inherit;cursor:pointer}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+/* animasi minim: satu fade naik pelan saat halaman dibuka, sekali saja */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.card{animation:rise .45s .08s ease-out both}
+.skip{position:absolute;left:16px;top:-60px;z-index:10;background:var(--ink);color:var(--white);
+  font-weight:800;padding:12px 18px;text-decoration:none;border-radius:8px}
+.skip:focus{top:12px}

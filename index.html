@@ -6,8 +6,8 @@ title: NewQuest Media
 <section class="block" id="cerita" aria-label="Cerita NewQuest Media">
   <h1 class="visually-hidden">Cerita terbaru NewQuest Media</h1>
 
-  <div class="hero-list" id="heroList">
-    {% for item in artikel limit: 5 %}
+  <div class="hero-single">
+    {% for item in artikel limit: 1 %}
     <article class="hero-card">
       {% if item.cover %}
       <figure>
@@ -25,7 +25,6 @@ title: NewQuest Media
     </article>
     {% endfor %}
   </div>
-  <p class="hero-count" id="heroCount">01 / 05</p>
 
   <div class="story-section">
     <div class="section-head">
@@ -79,6 +78,4 @@ title: NewQuest Media
     </div>
   </div>
 </section>
-<script>
-(function(){var l=document.getElementById("heroList"),c=document.getElementById("heroCount");if(!l||!c)return;var n=l.children.length;c.textContent="01 / "+String(n).padStart(2,"0");l.addEventListener("scroll",function(){var i=Math.round(l.scrollLeft/(l.children[0].offsetWidth+20))+1;i=Math.max(1,Math.min(n,i));c.textContent=String(i).padStart(2,"0")+" / "+String(n).padStart(2,"0")},{passive:true})})();
-</script>
+

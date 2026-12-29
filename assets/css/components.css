@@ -107,3 +107,5 @@
 .hero-card .cover,.story-grid .cover{opacity:0;transition:opacity .35s ease}
 .hero-card .cover.loaded,.story-grid .cover.loaded{opacity:1}
 @media(prefers-reduced-motion:reduce){.hero-card figure,.story-grid .card figure{animation:none}}
+
+.hero-single .hero-card{max-width:100%}

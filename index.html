@@ -2,33 +2,83 @@
 layout: default
 title: NewQuest Media
 ---
-
-<section class="block" id="cerita" aria-label="Cerita terbaru">
+{% assign artikel = site.pages | where: "type", "artikel" | where_exp: "item", "item.published != false" | sort: "date" | reverse %}
+<section class="block" id="cerita" aria-label="Cerita NewQuest Media">
   <h1 class="visually-hidden">Cerita terbaru NewQuest Media</h1>
 
-  <div class="story-list">
-    {% assign artikel = site.pages | where: "type", "artikel" | where_exp: "item", "item.published != false" | sort: "date" | reverse %}
-    {% for item in artikel %}
-    <article class="card">
+  <div class="hero-list" id="heroList">
+    {% for item in artikel limit: 5 %}
+    <article class="hero-card">
       {% if item.cover %}
       <figure>
+        {% if item.label %}<span class="badge">{{ item.label }}</span>{% endif %}
         <a class="cover-link" href="{{ item.url | relative_url }}" aria-label="Baca: {{ item.title }}">
-          <img class="cover" src="{{ item.cover | relative_url }}" width="1600" height="900" decoding="async"{% if forloop.first %} fetchpriority="high"{% endif %}
-               alt="{{ item.cover_alt | default: item.title }}">
+          <img class="cover" src="{{ item.cover | relative_url }}" width="1600" height="900" decoding="async"{% if forloop.first %} fetchpriority="high"{% endif %} alt="{{ item.cover_alt | default: item.title }}">
         </a>
       </figure>
       {% endif %}
-      <div class="card-body">
-        {% if item.label %}<p class="label">{{ item.label }}</p>{% endif %}
-        {% if forloop.first %}
-        <h2>{{ item.title }}</h2>
-        {% else %}
-        <h2>{{ item.title }}</h2>
-        {% endif %}
+      <div class="hero-body">
+        <h2><a href="{{ item.url | relative_url }}" style="text-decoration:none">{{ item.title }}</a></h2>
         {% if item.description %}<p class="dek">{{ item.description }}</p>{% endif %}
-        <a class="read" href="{{ item.url | relative_url }}">Baca ceritanya</a>
+        <p class="hero-meta">{{ item.author | default: "Redaksi NewQuest" }} <span class="dot">&bull;</span> {{ item.date | date: "%d %b %Y" }}</p>
       </div>
     </article>
     {% endfor %}
   </div>
+  <p class="hero-count" id="heroCount">01 / 05</p>
+
+  <div class="story-section">
+    <div class="section-head">
+      <h2>Terbaru di NewQuest</h2>
+      <a href="#cerita">Lihat Selengkapnya</a>
+    </div>
+    <div class="story-grid">
+      {% for item in artikel %}
+      <article class="card">
+        {% if item.cover %}
+        <figure>
+          {% if item.label %}<span class="badge">{{ item.label }}</span>{% endif %}
+          <a class="cover-link" href="{{ item.url | relative_url }}" aria-label="Baca: {{ item.title }}">
+            <img class="cover" src="{{ item.cover | relative_url }}" width="1600" height="900" loading="lazy" decoding="async" alt="{{ item.cover_alt | default: item.title }}">
+          </a>
+        </figure>
+        {% endif %}
+        <div class="card-body">
+          <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+          <p class="card-meta">{{ item.author | default: "Redaksi NewQuest" }} <span class="dot">&bull;</span> {{ item.date | date: "%d %b %Y" }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="story-section">
+    <div class="section-head">
+      <h2>Liputan Studio</h2>
+      <a href="#cerita">Lihat Selengkapnya</a>
+    </div>
+    <div class="story-grid">
+      {% for item in artikel %}
+      {% if item.label and item.label != "Redaksi NewQuest" %}
+      <article class="card">
+        {% if item.cover %}
+        <figure>
+          <span class="badge">{{ item.label }}</span>
+          <a class="cover-link" href="{{ item.url | relative_url }}" aria-label="Baca: {{ item.title }}">
+            <img class="cover" src="{{ item.cover | relative_url }}" width="1600" height="900" loading="lazy" decoding="async" alt="{{ item.cover_alt | default: item.title }}">
+          </a>
+        </figure>
+        {% endif %}
+        <div class="card-body">
+          <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+          <p class="card-meta">{{ item.author | default: "Redaksi NewQuest" }} <span class="dot">&bull;</span> {{ item.date | date: "%d %b %Y" }}</p>
+        </div>
+      </article>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
 </section>
+<script>
+(function(){var l=document.getElementById("heroList"),c=document.getElementById("heroCount");if(!l||!c)return;var n=l.children.length;c.textContent="01 / "+String(n).padStart(2,"0");l.addEventListener("scroll",function(){var i=Math.round(l.scrollLeft/(l.children[0].offsetWidth+20))+1;i=Math.max(1,Math.min(n,i));c.textContent=String(i).padStart(2,"0")+" / "+String(n).padStart(2,"0")},{passive:true})})();
+</script>

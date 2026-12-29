@@ -13,7 +13,7 @@ title: NewQuest Media
       <figure>
         {% if item.label %}<span class="badge">{{ item.label }}</span>{% endif %}
         <a class="cover-link" href="{{ item.url | relative_url }}" aria-label="Baca: {{ item.title }}">
-          <img class="cover" src="{{ item.cover | relative_url }}" width="1600" height="900" decoding="async"{% if forloop.first %} fetchpriority="high"{% endif %} alt="{{ item.cover_alt | default: item.title }}">
+          <img class="cover" src="https://wsrv.nl/?url=newquestmedia.web.id{{ item.cover }}&w=960&output=webp&q=72" srcset="https://wsrv.nl/?url=newquestmedia.web.id{{ item.cover }}&w=640&output=webp&q=72 640w, https://wsrv.nl/?url=newquestmedia.web.id{{ item.cover }}&w=960&output=webp&q=72 960w" sizes="(max-width:700px) 92vw, 860px" width="960" height="540" decoding="async" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='{{ item.cover | relative_url }}';this.classList.add('loaded')"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} alt="{{ item.cover_alt | default: item.title }}">
         </a>
       </figure>
       {% endif %}
@@ -39,7 +39,7 @@ title: NewQuest Media
         <figure>
           {% if item.label %}<span class="badge">{{ item.label }}</span>{% endif %}
           <a class="cover-link" href="{{ item.url | relative_url }}" aria-label="Baca: {{ item.title }}">
-            <img class="cover" src="{{ item.cover | relative_url }}" width="1600" height="900" loading="lazy" decoding="async" alt="{{ item.cover_alt | default: item.title }}">
+            <img class="cover" src="https://wsrv.nl/?url=newquestmedia.web.id{{ item.cover }}&w=640&output=webp&q=72" srcset="https://wsrv.nl/?url=newquestmedia.web.id{{ item.cover }}&w=640&output=webp&q=72 640w, https://wsrv.nl/?url=newquestmedia.web.id{{ item.cover }}&w=960&output=webp&q=72 960w" sizes="(max-width:560px) 92vw, (max-width:900px) 45vw, 360px" width="640" height="360" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='{{ item.cover | relative_url }}';this.classList.add('loaded')" alt="{{ item.cover_alt | default: item.title }}">
           </a>
         </figure>
         {% endif %}
@@ -65,7 +65,7 @@ title: NewQuest Media
         <figure>
           <span class="badge">{{ item.label }}</span>
           <a class="cover-link" href="{{ item.url | relative_url }}" aria-label="Baca: {{ item.title }}">
-            <img class="cover" src="{{ item.cover | relative_url }}" width="1600" height="900" loading="lazy" decoding="async" alt="{{ item.cover_alt | default: item.title }}">
+            <img class="cover" src="https://wsrv.nl/?url=newquestmedia.web.id{{ item.cover }}&w=640&output=webp&q=72" srcset="https://wsrv.nl/?url=newquestmedia.web.id{{ item.cover }}&w=640&output=webp&q=72 640w, https://wsrv.nl/?url=newquestmedia.web.id{{ item.cover }}&w=960&output=webp&q=72 960w" sizes="(max-width:560px) 92vw, (max-width:900px) 45vw, 360px" width="640" height="360" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='{{ item.cover | relative_url }}';this.classList.add('loaded')" alt="{{ item.cover_alt | default: item.title }}">
           </a>
         </figure>
         {% endif %}
